@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>GEZ · גלריה</title>
+<meta property="og:title" content="GEZ">
+<meta property="og:description" content="הגלריה שלכם מהאירוע">
+<style>
+  html, body { margin: 0; height: 100%; background: #efebe3; }
+  iframe { border: 0; width: 100%; height: 100vh; height: 100dvh; display: block; }
+  p { font-family: system-ui, sans-serif; color: #6f685e; text-align: center; margin-top: 40vh; }
+</style>
+</head>
+<body>
+<script>
+  // Shows a client gallery without Google's grey bar: the gallery (Google Apps Script) loads inside this page.
+  // Link: g.html?s=<deployment id>&e=<gallery id>. Only the deployments below are shown here;
+  // any other id goes straight to Google's own page, so this address can't be used to show someone else's app.
+  var KNOWN = [
+    'AKfycbzedQnBHr3Ny22mvLf8KuPFtyX6C19aQVDwmcM82o9sQ26Q4Uoyp3-ODYPu2aes3J3s'
+  ];
+  var q = new URLSearchParams(location.search), s = q.get('s') || '', e = q.get('e') || '';
+  if (!/^AKfy[A-Za-z0-9_-]{20,}$/.test(s) || !/^[A-Za-z0-9_-]{4,64}$/.test(e)) {
+    document.body.innerHTML = '<p>הקישור לא תקין. בדקו את הקישור שקיבלתם מהצלם.</p>';
+  } else {
+    var src = 'https://script.google.com/macros/s/' + s + '/exec?e=' + encodeURIComponent(e);
+    if (KNOWN.indexOf(s) < 0) location.replace(src);
+    else {
+      var f = document.createElement('iframe');
+      f.src = src; f.title = 'גלריה'; f.allow = 'clipboard-write; fullscreen'; f.allowFullscreen = true;
+      document.body.appendChild(f);
+    }
+  }
+</script>
+</body>
+</html>

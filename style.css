@@ -1,0 +1,23 @@
+/* Same palette and type as the client gallery, so the pages read as the studio's. */
+:root{--paper:#f5f2ec;--card:#fffdf9;--ink:#22201c;--muted:#6f685e;--line:#e3dccf;--bronze:#8a6a43}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:400 17px/1.75 Assistant,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.page{max-width:680px;margin:0 auto;padding:56px 22px 72px}
+.brand{text-align:center;margin-bottom:44px}
+.mark{font:500 30px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.32em;margin:0 0 18px;padding-inline-start:.32em}
+.mark a{color:inherit;text-decoration:none}
+h1{font:600 28px/1.3 Assistant,sans-serif;margin:0}
+.date{color:var(--muted);font-size:14px;margin:8px 0 0}
+h2{font-size:19px;font-weight:600;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:16px}
+section p{margin:0 0 10px}
+section p:last-child{margin-bottom:0}
+.lead{font-size:18.5px}
+ul{margin:0 0 10px;padding-inline-start:20px}
+li{margin-bottom:6px}
+.facts li::marker{color:var(--bronze)}
+a{color:var(--bronze);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--bronze);outline-offset:2px;border-radius:3px}
+.en{font-size:15.5px;color:#3d3933;background:transparent}
+footer{text-align:center;margin-top:28px;font-size:15px}
