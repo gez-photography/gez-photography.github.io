@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>GEZ · ניהול גלריות</title>
+<link rel="manifest" href="studio.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#000000">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         background: #000; color: #eee; font-family: system-ui, 'Arial Hebrew', sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  img { width: 160px; height: 160px; border-radius: 28px; }
+  a.go { display: inline-block; margin-top: 22px; background: #fff; color: #000; text-decoration: none; font-weight: 600; padding: 12px 26px; border-radius: 999px; }
+  p { color: #aaa; max-width: 320px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<img src="icon-512.png" alt="">
+<a class="go" id="go" href="https://script.google.com/macros/s/AKfycbzedQnBHr3Ny22mvLf8KuPFtyX6C19aQVDwmcM82o9sQ26Q4Uoyp3-ODYPu2aes3J3s/exec?admin=me">כניסה לניהול הגלריות</a>
+<p>כדי לשים את האייקון במסך הבית: בתפריט של הדפדפן (⋮) בוחרים "הוספה למסך הבית".</p>
+<script>
+  // Opened from the home-screen icon (start_url has ?go=1): go straight to the photographer page.
+  if (new URLSearchParams(location.search).get('go') === '1') location.replace(document.getElementById('go').href);
+</script>
+</body>
+</html>
