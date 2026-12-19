@@ -20,10 +20,12 @@
 <body>
 <img src="icon-512.png" alt="">
 <a class="go" id="go" href="https://script.google.com/macros/s/AKfycbzedQnBHr3Ny22mvLf8KuPFtyX6C19aQVDwmcM82o9sQ26Q4Uoyp3-ODYPu2aes3J3s/exec?admin=me">כניסה לניהול הגלריות</a>
-<p>כדי לשים את האייקון במסך הבית: בתפריט של הדפדפן (⋮) בוחרים "הוספה למסך הבית".</p>
+<p>כדי לשים את האייקון במסך הבית: בתפריט של הדפדפן (⋮) בוחרים "התקנת אפליקציה" (או "הוספה למסך הבית").</p>
 <script>
   // Opened from the home-screen icon (start_url has ?go=1): go straight to the photographer page.
   if (new URLSearchParams(location.search).get('go') === '1') location.replace(document.getElementById('go').href);
+  // A service worker makes the page installable, so Android adds it as an app icon (no Chrome badge).
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { scope: './studio.html' }).catch(function () {});
 </script>
 </body>
 </html>
